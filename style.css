@@ -1,0 +1,108 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+
+/* Calculadora Branca com Borda Fina Preta */
+.calculator {
+    width: 100%;
+    max-width: 320px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid #222222; /* Borda fina preta/escura ao redor */
+}
+
+/* Visor Branco com texto escuro */
+.calculator-display {
+    background-color: #ffffff;
+    color: #22252d;
+    padding: 20px;
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#history {
+    font-size: 1.1rem;
+    color: #7b8190;
+    min-height: 24px;
+    margin-bottom: 5px;
+}
+
+#display {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #e0e0e0;
+}
+
+/* Botões Numéricos Padrão */
+.calculator-keys button {
+    background-color: #f8f9fa;
+    color: #333333;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calculator-keys button:hover {
+    background-color: #eaeaea;
+}
+
+.calculator-keys button:active {
+    background-color: #dcdcdc;
+}
+
+/* Botões de Operações: Azul Bebê */
+.calculator-keys .operator {
+    background-color: #b8d4f8;
+    color: #1a365d;
+}
+
+.calculator-keys .operator:hover {
+    background-color: #a4c5f5;
+}
+
+.calculator-keys .operator:active {
+    background-color: #90b5f1;
+}
+
+/* Botão Igual: Verde Pastel */
+.calculator-keys .equal {
+    background-color: #c2f0c2;
+    color: #1b4d1b;
+    grid-row: span 3;
+}
+
+.calculator-keys .equal:hover {
+    background-color: #b0e8b0;
+}
+
+.calculator-keys .equal:active {
+    background-color: #9ee09e;
+}
+
+.calculator-keys .zero {
+    grid-column: span 2;
+}

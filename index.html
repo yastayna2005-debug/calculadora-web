@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <!-- Visor: Histórico em cima e Valor atual embaixo -->
+        <div class="calculator-display">
+            <div id="history"></div>
+            <div id="display">0</div>
+        </div>
+
+        <!-- Teclado -->
+        <div class="calculator-keys">
+            <!-- Linha 1 -->
+            <button class="operator" onclick="clearCalculator()">C</button>
+            <button class="operator" onclick="appendOperator('/')">&divide;</button>
+            <button class="operator" onclick="appendOperator('*')">&times;</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+
+            <!-- Linha 2 -->
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <!-- Linha 3 -->
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <!-- Linha 4 -->
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+
+            <!-- Linha 5 -->
+            <button class="zero" onclick="appendNumber('0')">0</button>
+            <button onclick="appendDecimal()">.</button>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '0';
+        let previousInput = '';
+        let operation = null;
+        let resetScreen = false;
+
+        const display = document.getElementById('display');
+        const historyDisplay = document.getElementById('history');
+
+        function updateDisplay() {
+            display.innerText = currentInput;
+            if (operation !== null) {
+                const symbol = operation === '*' ? '×' : operation === '/' ? '÷' : operation;
+                historyDisplay.innerText = `${previousInput} ${symbol}`;
+            } else {
+                historyDisplay.innerText = '';
+            }
+        }
+
+        function appendNumber(number) {
+            if (currentInput === '0' || resetScreen) {
+                currentInput = number;
+                resetScreen = false;
+            } else {
+                currentInput += number;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (resetScreen) {
+                currentInput = '0.';
+                resetScreen = false;
+                updateDisplay();
+                return;
+            }
+            if (!currentInput.includes('.')) {
+                currentInput += '.';
+                updateDisplay();
+            }
+        }
+
+        function appendOperator(op) {
+            if (operation !== null && !resetScreen) {
+                calculate();
+            }
+            previousInput = currentInput;
+            operation = op;
+            resetScreen = true;
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (operation === null || resetScreen) return;
+            
+            let result;
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+
+            if (isNaN(prev) || isNaN(current)) return;
+
+            switch (operation) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        alert("Erro: Divisão por zero não é permitida!");
+                        clearCalculator();
+                        return;
+                    }
+                    result = prev / current;
+                    break;
+                default:
+                    return;
+            }
+
+            const symbol = operation === '*' ? '×' : operation === '/' ? '÷' : operation;
+            historyDisplay.innerText = `${prev} ${symbol} ${current} =`;
+
+            currentInput = Number(result.toFixed(8)).toString();
+            operation = null;
+            resetScreen = true;
+            display.innerText = currentInput;
+        }
+
+        function clearCalculator() {
+            currentInput = '0';
+            previousInput = '';
+            operation = null;
+            resetScreen = false;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>
